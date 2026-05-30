@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>తెలుగు నేర్చుకుందాం! | Telugu for Kids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Floating background bubbles -->
+<div class="bg-bubbles" id="bgBubbles"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-stars" id="headerStars"></div>
+  <div class="header-content">
+    <div class="mascot" id="mascot">🦚</div>
+    <div class="header-text">
+      <h1 class="site-title">తెలుగు నేర్చుకుందాం!</h1>
+      <p class="site-subtitle">Telugu Nerchukundaam! • Let's Learn Telugu!</p>
+    </div>
+    <div class="score-badge">
+      ⭐ <span id="totalScore">0</span>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="vowels" onclick="switchTab('vowels')">
+      <span class="tab-icon">🌸</span>
+      <span>అచ్చులు</span>
+      <span class="tab-en">Vowels</span>
+    </button>
+    <button class="nav-tab" data-tab="consonants" onclick="switchTab('consonants')">
+      <span class="tab-icon">🌟</span>
+      <span>హల్లులు</span>
+      <span class="tab-en">Consonants</span>
+    </button>
+    <button class="nav-tab" data-tab="numbers" onclick="switchTab('numbers')">
+      <span class="tab-icon">🔢</span>
+      <span>సంఖ్యలు</span>
+      <span class="tab-en">Numbers</span>
+    </button>
+    <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">
+      <span class="tab-icon">🎯</span>
+      <span>పరీక్ష</span>
+      <span class="tab-en">Quiz</span>
+    </button>
+    <button class="nav-tab" data-tab="trace" onclick="switchTab('trace')">
+      <span class="tab-icon">✏️</span>
+      <span>రాయండి</span>
+      <span class="tab-en">Write</span>
+    </button>
+  </nav>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- ===== VOWELS TAB ===== -->
+  <section class="tab-section active" id="tab-vowels">
+    <div class="section-header">
+      <h2>🌸 అచ్చులు — Vowels</h2>
+      <p>Click a letter to hear it! వింటే నేర్చుకుంటాం!</p>
+    </div>
+    <div class="letters-grid" id="vowelsGrid"></div>
+  </section>
+
+  <!-- ===== CONSONANTS TAB ===== -->
+  <section class="tab-section" id="tab-consonants">
+    <div class="section-header">
+      <h2>🌟 హల్లులు — Consonants</h2>
+      <p>Click to listen and learn! నొక్కి వినండి!</p>
+    </div>
+    <div class="letters-grid" id="consonantsGrid"></div>
+  </section>
+
+  <!-- ===== NUMBERS TAB ===== -->
+  <section class="tab-section" id="tab-numbers">
+    <div class="section-header">
+      <h2>🔢 సంఖ్యలు — Numbers</h2>
+      <p>Count in Telugu! తెలుగులో లెక్కించండి!</p>
+    </div>
+    <div class="numbers-grid" id="numbersGrid"></div>
+  </section>
+
+  <!-- ===== QUIZ TAB ===== -->
+  <section class="tab-section" id="tab-quiz">
+    <div class="section-header">
+      <h2>🎯 పరీక్ష — Quiz Time!</h2>
+      <p>Test your knowledge! నీ జ్ఞానాన్ని పరీక్షించుకో!</p>
+    </div>
+    <div class="quiz-container">
+      <div class="quiz-progress">
+        <div class="quiz-score-display">
+          ⭐ Score: <span id="quizScore">0</span> / <span id="quizTotal">10</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-letter" id="quizLetter">?</div>
+        <div class="quiz-question" id="quizQuestion">What letter is this?</div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      <div class="quiz-result" id="quizResult" style="display:none">
+        <div class="result-emoji" id="resultEmoji">🎉</div>
+        <div class="result-text" id="resultText"></div>
+        <button class="btn-primary" onclick="startQuiz()">Play Again! మళ్ళీ ఆడుదాం!</button>
+      </div>
+      <button class="btn-start" id="quizStartBtn" onclick="startQuiz()">
+        🎮 Start Quiz! పరీక్ష మొదలుపెట్టు!
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== TRACE / WRITE TAB ===== -->
+  <section class="tab-section" id="tab-trace">
+    <div class="section-header">
+      <h2>✏️ రాయండి — Write!</h2>
+      <p>Trace the letters! అక్షరాలు గీయండి!</p>
+    </div>
+    <div class="trace-container">
+      <div class="trace-letter-selector" id="traceSelector"></div>
+      <div class="trace-board">
+        <div class="trace-guide" id="traceGuide"></div>
+        <canvas id="traceCanvas" width="340" height="340"></canvas>
+        <div class="trace-controls">
+          <button class="btn-trace" onclick="clearCanvas()">🗑️ Clear</button>
+          <button class="btn-trace" onclick="playCurrentLetter()">🔊 Hear it!</button>
+          <button class="btn-trace btn-check" onclick="checkTrace()">✅ Done!</button>
+        </div>
+      </div>
+      <div class="trace-feedback" id="traceFeedback"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Letter Detail Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="letter-modal" id="letterModal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-letter" id="modalLetter"></div>
+    <div class="modal-romanization" id="modalRoman"></div>
+    <div class="modal-meaning" id="modalMeaning"></div>
+    <div class="modal-example" id="modalExample"></div>
+    <button class="modal-sound-btn" id="modalSoundBtn" onclick="playModalSound()">
+      🔊 వినండి! Hear it!
+    </button>
+    <div class="modal-actions">
+      <button class="btn-modal-nav" id="modalPrev" onclick="modalNav(-1)">◀ Previous</button>
+      <button class="btn-modal-nav" id="modalNext" onclick="modalNav(1)">Next ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- Celebration Overlay -->
+<div class="celebration" id="celebration" style="display:none">
+  <div class="celebration-content">
+    <div class="celebration-emoji" id="celebEmoji">🎉</div>
+    <div class="celebration-text" id="celebText">శభాష్! Well done!</div>
+  </div>
+</div>
+
+<!-- Confetti Canvas -->
+<canvas id="confettiCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+<footer class="site-footer">
+  <p>🌺 తెలుగు నేర్చుకుందాం! • Learn Telugu with Love • Made for Kids 🌺</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
